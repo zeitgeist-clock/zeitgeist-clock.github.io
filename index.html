@@ -34,7 +34,7 @@
   svg { width: min(40vw, 200px); height: auto; }
   .hem { animation: hem 10.667s linear infinite; }
   @keyframes hem { to { stroke-dashoffset: 64; } }
-  @media (prefers-reduced-motion: reduce) { .hem { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .hem { animation: none; stroke-dasharray: 4 4; } }
   p { margin: 0; font-size: 1.5rem; letter-spacing: .02em; }
 </style>
 </head>
@@ -84,10 +84,11 @@ const draw = () => {
   }
   hem.setAttribute('stroke-dashoffset', (now - s0) * 8 - 28);
 };
-hem.removeAttribute('class');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tick = () => { draw(); if (!still) requestAnimationFrame(tick); };
-tick();
+const tick = () => { draw(); requestAnimationFrame(tick); };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  hem.removeAttribute('class');
+  tick();
+}
 </script>
 </body>
 </html>
