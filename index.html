@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeitgeist</title>
+<meta name="description" content="Zeitgeist: coming soon.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 0 32 32'%3E%3Cpath fill='%23f55927' d='M0 32V13C0 4.5 6 0 14 0S28 4.5 28 13V32H24V28H20V32H16V28H12V32H8V28H4V32ZM6 14A2 2 0 0 0 10 14A2 2 0 0 0 6 14ZM18 14A2 2 0 0 0 22 14A2 2 0 0 0 18 14Z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/DINish-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* DINish by the DINish Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt) */
+  @font-face {
+    font-family: "DINish";
+    src: url("fonts/DINish-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+    padding: 0 16px;
+    font-family: "DINish", "DIN Alternate", "Bahnschrift", system-ui, sans-serif;
+    font-weight: 700;
+    color: #f55927;
+    background: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background: #111; }
+  }
+  svg { width: min(40vw, 200px); height: auto; }
+  /* The hem's clock-protocol pulse train slides left by one pattern length
+     (64 units) every 10.67 s, so the loop has no seam. */
+  .hem { animation: hem 10.667s linear infinite; }
+  @keyframes hem { to { stroke-dashoffset: 64; } }
+  @media (prefers-reduced-motion: reduce) { .hem { animation: none; } }
+  p { margin: 0; font-size: 1.5rem; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 28 32" role="img" aria-label="Zeitgeist ghost">
+  <path fill="currentColor"
+        d="M0 28V13C0 4.5 6 0 14 0S28 4.5 28 13V28Z
+           M6 14A2 2 0 0 0 10 14A2 2 0 0 0 6 14Z
+           M18 14A2 2 0 0 0 22 14A2 2 0 0 0 18 14Z"/>
+  <!-- The hem: symbols M 1 0 1 1 0 0 1 as dashes and gaps (high for 6, 4 or 2 of 8 units). -->
+  <path class="hem" d="M0 29.75H28" stroke="currentColor" stroke-width="4.5"
+        stroke-dasharray="6 2 4 4 2 6 4 4 4 4 2 6 2 6 4 4"/>
+</svg>
+<p>Coming soon.</p>
+</body>
+</html>
