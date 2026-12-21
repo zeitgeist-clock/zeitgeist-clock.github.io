@@ -74,18 +74,18 @@ const high = s => {
   const i = s % 100;
   return i === 0 ? 6 : frameBits(10 << 16, (s - i) * 100)[i - 1] === '1' ? 4 : 2;
 };
-let start;
-const draw = () => {
-  const now = Date.now() / 1000, s0 = Math.floor(now) - 4;
-  if (s0 !== start) {
-    start = s0;
-    const dashes = [0, 1, 2, 3, 4].flatMap(k => { const h = high(s0 + k); return [h, 8 - h]; });
-    hem.setAttribute('stroke-dasharray', [0, ...dashes].join(' '));
-  }
-  hem.setAttribute('stroke-dashoffset', (now - s0) * 8 - 28);
-};
-const tick = () => { draw(); requestAnimationFrame(tick); };
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let start;
+  const tick = () => {
+    const now = Date.now() / 1000, s0 = Math.floor(now) - 4;
+    if (s0 !== start) {
+      start = s0;
+      const dashes = [0, 1, 2, 3, 4].flatMap(k => { const h = high(s0 + k); return [h, 8 - h]; });
+      hem.setAttribute('stroke-dasharray', [0, ...dashes].join(' '));
+    }
+    hem.setAttribute('stroke-dashoffset', (now - s0) * 8 - 28);
+    requestAnimationFrame(tick);
+  };
   hem.removeAttribute('class');
   tick();
 }
